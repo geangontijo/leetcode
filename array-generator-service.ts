@@ -47,19 +47,22 @@
 //     1 ≤ m ≤ 10^5
 //     state is a binary string of length n.
 
+// Answer: O(m*n) Time
+//         O(m + 1) Space
 function generateNewArrayLexographicallyLargestSequence(
   array: number[],
   state: string,
   m: number
 ): number[] {
   const solution = [];
+  const stateArray = state.split("");
 
   for (let i = 0; i < m; i++) {
     let lastLargestElement = null;
     let stateIndexToFlip = [];
 
     for (let j = 0; j < state.length; j++) {
-      const currentState = Number(state[j]);
+      const currentState = Number(stateArray[j]);
 
       if (!currentState) {
         continue;
@@ -78,12 +81,8 @@ function generateNewArrayLexographicallyLargestSequence(
     }
 
     for (const index of stateIndexToFlip) {
-      state = state
-        .split("")
-        .fill("1", index, index + 1)
-        .join("");
+      stateArray[index] = "1";
     }
-    console.log({ i, state });
 
     if (lastLargestElement !== null) {
       solution.push(lastLargestElement);
