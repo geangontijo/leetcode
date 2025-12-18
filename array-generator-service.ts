@@ -94,7 +94,7 @@ function generateNewArrayLexographicallyLargestSequence(
 }
 
 console.log(
-  // generateNewArrayLexographicallyLargestSequence([10, 5, 7, 6], "0101", 2),
+  generateNewArrayLexographicallyLargestSequence([10, 5, 7, 6], "0101", 2),
   generateNewArrayLexographicallyLargestSequence(
     [4, 6, 7, 3, 5, 8],
     "100100",
